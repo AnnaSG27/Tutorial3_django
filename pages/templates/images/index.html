@@ -1,0 +1,44 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}Image Upload{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+
+        <div class="card text-center">
+            <h3>Upload Image</h3>
+
+            <form action="{% url 'image_save' %}" 
+                  method="post" 
+                  enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <div class="mb-4">
+                    <input type="file"
+                           name="profile_image"
+                           accept="image/*"
+                           class="form-control"
+                           required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Upload
+                </button>
+
+            </form>
+
+            {% if image_url %}
+                <div class="mt-4">
+                    <img src="{{ image_url }}" class="preview-img">
+                </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
