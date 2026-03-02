@@ -1,0 +1,99 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}Shopping Cart{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-12">
+
+        <!-- Available Products -->
+        <div class="card mb-4">
+            <h3 class="text-center">Available Products</h3>
+
+            <div class="row">
+                {% for key, product in products.items %}
+                <div class="col-md-6 mb-4">
+                    <div class="card p-4 h-100">
+
+                        <div class="mb-3">
+                            <div style="font-size: 1.1rem; font-weight: 500;">
+                                {{ product.name }}
+                            </div>
+                            <div class="text-muted">
+                                Product ID: {{ key }}
+                            </div>
+                        </div>
+
+                        <div class="mb-4" style="font-size: 1rem;">
+                            ${{ product.price }}
+                        </div>
+
+                        <form method="post" action="{% url 'cart_add' key %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-primary w-100">
+                                Add to Cart
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Cart Section -->
+        <div class="card">
+            <h3 class="text-center">Your Cart</h3>
+
+            {% if cart_products %}
+
+                <ul class="list-group list-group-flush">
+                    {% for key, product in cart_products.items %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                        <div>
+                            <div style="font-weight: 500;">
+                                {{ product.name }}
+                            </div>
+                            <div class="text-muted small">
+                                ID: {{ key }}
+                            </div>
+                        </div>
+
+                        <div style="font-weight: 500;">
+                            ${{ product.price }}
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                <!-- Total -->
+                <div class="d-flex justify-content-between mt-4 pt-3"
+                     style="border-top: 1px solid #e5e5e7;">
+                    <span style="font-weight: 500;">Total</span>
+                    <span style="font-weight: 600;">${{ total }}</span>
+                </div>
+
+                <div class="mt-4">
+                    <form method="post" action="{% url 'cart_removeAll' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger w-100">
+                            Remove All
+                        </button>
+                    </form>
+                </div>
+
+            {% else %}
+
+                <div class="text-center text-muted py-5">
+                    Your cart is empty 🛒
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
